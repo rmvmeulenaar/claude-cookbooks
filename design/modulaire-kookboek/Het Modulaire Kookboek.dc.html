@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Het Modulaire Kookboek" description="Binnenwerk: hoofdstukopener, modulekaart, signaaltabel, verhoudingskaart en foutentabel in de Synthese-stijl." -->
+<helmet>
+<script src="./ds-base.js"></script>
+</helmet>
+
+<style>
+/* ============================================================
+   HET MODULAIRE KOOKBOEK — binnenwerk
+   Bouwt op de tokens van het design system. Sanguine is hier geen
+   versiering: het markeert uitsluitend waarden die je instelt of
+   afleest. Alles wat je leest staat in Newsreader, alles wat de
+   bladzijde ordent in Libre Franklin.
+   ============================================================ */
+.mk { --ink:#2e2417; --ink-soft:#544e44; --ink-muted:#8a8377; --ink-faint:#b4ada1;
+      --paper:#fbfaf8; --paper-2:#f4f1ec; --ox:#9e4b39; --ox-tint:#f0e4df; --gold:#c79a52;
+      --rule:rgba(46,36,23,.14); --rule-strong:rgba(46,36,23,.42);
+      --serif:'Newsreader', Georgia, 'Times New Roman', serif;
+      --sans:'Libre Franklin', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      width:860px; box-sizing:border-box; background:var(--paper); color:var(--ink);
+      font-family:var(--serif); padding:64px 72px 72px; display:flex; flex-direction:column; gap:64px; }
+
+.mk *, .mk *::before, .mk *::after { box-sizing:border-box; }
+.mk p { margin:0; }
+
+.mk-eyebrow { font-family:var(--sans); font-size:11px; font-weight:600; letter-spacing:.22em;
+              text-transform:uppercase; color:var(--ox); }
+.mk-caption { font-family:var(--sans); font-size:11px; font-weight:500; letter-spacing:.13em;
+              text-transform:uppercase; color:var(--ink-muted); }
+.mk-lead { font-size:19px; line-height:1.7; color:var(--ink-soft); max-width:62ch; }
+.mk-num { font-variant-numeric:tabular-nums; }
+
+/* ---- 1. Hoofdstukopener ------------------------------------ */
+.mk-opener { display:grid; grid-template-columns:104px 1fr; gap:0 32px; align-items:start; }
+.mk-opener__no { font-family:var(--sans); font-size:56px; font-weight:300; line-height:.86;
+                 color:var(--ink-faint); font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
+.mk-opener__no small { display:block; font-size:10px; font-weight:600; letter-spacing:.2em;
+                       text-transform:uppercase; color:var(--ink-muted); margin-top:10px; }
+.mk-opener h1 { margin:0; font-weight:400; font-size:46px; line-height:1.04; letter-spacing:-.015em;
+                text-wrap:balance; }
+.mk-opener .mk-lead { margin-top:18px; }
+.mk-opener__rail { grid-column:1 / -1; margin-top:26px; padding-top:14px; border-top:1px solid var(--rule-strong);
+                   display:flex; flex-wrap:wrap; gap:26px; }
+.mk-opener__rail span { font-family:var(--sans); font-size:11px; font-weight:600; letter-spacing:.14em;
+                        text-transform:uppercase; color:var(--ink-muted); }
+.mk-opener__rail span b { color:var(--ink); font-weight:600; }
+
+/* ---- 2. Modulekaart ---------------------------------------- */
+.mk-card { border:1px solid var(--rule-strong); border-left:3px solid var(--ox); background:#fff;
+           padding:30px 34px 32px; }
+.mk-card__head { display:flex; align-items:baseline; justify-content:space-between; gap:20px;
+                 padding-bottom:16px; border-bottom:1px solid var(--rule); }
+.mk-card__head h2 { margin:0; font-weight:400; font-size:30px; line-height:1.1; letter-spacing:-.01em; }
+.mk-field { display:grid; grid-template-columns:132px 1fr; gap:16px 26px; padding:16px 0;
+            border-bottom:1px solid var(--rule); }
+.mk-field:last-child { border-bottom:0; padding-bottom:0; }
+.mk-field__label { font-family:var(--sans); font-size:10px; font-weight:600; letter-spacing:.16em;
+                   text-transform:uppercase; color:var(--ink-muted); padding-top:5px; }
+.mk-field__body { font-size:16px; line-height:1.62; color:var(--ink-soft); }
+.mk-field__body strong { color:var(--ink); font-weight:500; }
+
+/* knoppenlijst: de naam links, de setpoint rechts */
+.mk-knop { display:grid; grid-template-columns:132px 1fr; gap:6px 26px; }
+.mk-knop dt { font-size:15px; color:var(--ink); font-variant:small-caps; letter-spacing:.02em; }
+.mk-knop dd { margin:0; font-size:15px; line-height:1.6; color:var(--ink-soft); }
+.mk-knop dd em { font-style:normal; color:var(--ox); font-weight:500; }
+
+/* ---- 3. Signaaltabel --------------------------------------- */
+.mk-signals { display:grid; grid-template-columns:64px 1fr; gap:0; }
+.mk-signals > div { padding:11px 0; border-bottom:1px solid var(--rule); }
+.mk-signals > div:nth-child(-n+2) { border-top:1px solid var(--rule-strong); }
+.mk-signals__ch { font-family:var(--sans); font-size:10.5px; font-weight:700; letter-spacing:.16em;
+                  color:var(--ink); padding-right:20px; padding-top:14px; }
+.mk-signals__txt { font-size:16px; line-height:1.6; color:var(--ink-soft); }
+
+/* ---- 4. Verhoudingskaart ----------------------------------- */
+.mk-tablewrap { overflow-x:auto; }
+.mk-table { width:100%; border-collapse:collapse; font-size:15px; }
+.mk-table th { font-family:var(--sans); font-size:10px; font-weight:600; letter-spacing:.16em;
+               text-transform:uppercase; color:var(--ink-muted); text-align:left; padding:0 20px 10px 0;
+               border-bottom:1px solid var(--rule-strong); white-space:nowrap; }
+.mk-table td { padding:13px 20px 13px 0; border-bottom:1px solid var(--rule); vertical-align:baseline;
+               line-height:1.5; color:var(--ink-soft); }
+.mk-table td:first-child { color:var(--ink); }
+.mk-table tr:last-child td { border-bottom:0; }
+.mk-ratio { font-family:var(--sans); font-size:14px; font-weight:600; color:var(--ox);
+            font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+/* ---- 5. Foutentabel ---------------------------------------- */
+.mk-fault { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 28px; }
+.mk-fault__h { font-family:var(--sans); font-size:10px; font-weight:600; letter-spacing:.16em;
+               text-transform:uppercase; color:var(--ink-muted); padding-bottom:10px;
+               border-bottom:1px solid var(--rule-strong); }
+.mk-fault__c { padding:14px 0; border-bottom:1px solid var(--rule); font-size:15px; line-height:1.55;
+               color:var(--ink-soft); }
+.mk-fault__c--sym { color:var(--ink); }
+.mk-fault__c--fix { color:var(--ink); }
+.mk-fault__c--fix::before { content:"→"; color:var(--ox); margin-right:8px; }
+
+.mk-sectionhead { display:flex; align-items:baseline; gap:16px; margin-bottom:20px; }
+.mk-sectionhead h3 { margin:0; font-weight:400; font-size:22px; letter-spacing:-.005em; }
+.mk-sectionhead .mk-rule { flex:1; height:1px; background:var(--rule-strong); }
+</style>
+
+<div class="mk">
+
+  <!-- 1 ─ Hoofdstukopener -->
+  <section class="mk-opener">
+    <div class="mk-opener__no"><span class="mk-num">04</span><small>Deel II</small></div>
+    <div>
+      <p class="mk-eyebrow">Deelthema</p>
+      <h1>De kop van het hoofdstuk, in twee delen</h1>
+      <p class="mk-lead">De inleidende alinea van het hoofdstuk. Twee tot vier zinnen die de belofte van het hoofdstuk neerzetten en de lezer vertellen waar hij vanaf nu naar kijkt.</p>
+    </div>
+    <div class="mk-opener__rail">
+      <span>Modules <b class="mk-num">4</b></span>
+      <span>Oefeningen <b class="mk-num">3</b></span>
+      <span>Bandbreedte <b>de harde grens</b></span>
+      <span>Dominant kanaal <b>Kanaal</b></span>
+    </div>
+  </section>
+
+  <!-- 2 ─ Modulekaart -->
+  <section>
+    <div class="mk-sectionhead"><h3>De modulekaart</h3><span class="mk-rule"></span><span class="mk-caption">Uitknipbaar &middot; 46 kaarten</span></div>
+
+    <article class="mk-card">
+      <header class="mk-card__head">
+        <h2>Modulenaam</h2>
+        <span class="mk-caption">Hoofdstuk 4</span>
+      </header>
+
+      <div class="mk-field">
+        <div class="mk-field__label">Functie</div>
+        <div class="mk-field__body">Korte omschrijving van wat de module doet en welk mechanisme eronder ligt, met <strong>de harde grens</strong> vet. E&eacute;n tot drie zinnen.</div>
+      </div>
+
+      <div class="mk-field">
+        <div class="mk-field__label">Knoppen<br>en setpoints</div>
+        <div class="mk-field__body">
+          <dl class="mk-knop">
+            <dt>Droogte</dt><dd>Voorwaarde vooraf, met de <em>setpoint</em> gemarkeerd.</dd>
+            <dt>Panmassa</dt><dd>Eigenschap van het gereedschap en hoe je compenseert als die ontbreekt.</dd>
+            <dt>Pantoestand</dt><dd>Het signaal waaraan je de <em>juiste stand</em> herkent, met de twee afwijkingen ernaast.</dd>
+            <dt>Vet</dt><dd>Een <em>meetbare hoeveelheid</em>, geen schatting.</dd>
+            <dt>Lading</dt><dd>Maximaal wat de pan droog houdt. Wacht de hersteltijd af tot het sissen weer droog klinkt vóór de volgende portie.</dd>
+            <dt>Rust</dt><dd>Wat je <em>niet</em> doet tot het signaal er is.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="mk-field">
+        <div class="mk-field__label">Signaal</div>
+        <div class="mk-field__body" style="padding-top:2px;">
+          <div class="mk-signals">
+            <div class="mk-signals__ch">HOOR</div><div class="mk-signals__txt">Wat je hoort als het goed gaat, en wat de afwijking klinkt.</div>
+            <div class="mk-signals__ch">ZIE</div><div class="mk-signals__txt">Wat er zichtbaar verandert, en in welke richting.</div>
+            <div class="mk-signals__ch">VOEL</div><div class="mk-signals__txt">Het tastbare eindsignaal.</div>
+            <div class="mk-signals__ch">RUIK</div><div class="mk-signals__txt">De geur die klopt, en de geur die te ver is.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mk-field">
+        <div class="mk-field__label">Faalmodus<br>en herstel</div>
+        <div class="mk-field__body"><strong>De dominante storing</strong>, met tussen haakjes het signaal waaraan je hem herkent, daarna de oorzaak en de herstelprocedure in de volgorde waarin je hem uitvoert.</div>
+      </div>
+
+      <div class="mk-field">
+        <div class="mk-field__label">Combineert met</div>
+        <div class="mk-field__body">Welke module hieraan voorafgaat en welke erop volgt, met hoofdstuknummers.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 3 ─ Verhoudingskaart -->
+  <section>
+    <div class="mk-sectionhead"><h3>De Verhoudingskaart</h3><span class="mk-rule"></span><span class="mk-caption">Naast de weegschaal</span></div>
+    <div class="mk-tablewrap">
+      <table class="mk-table">
+        <thead>
+          <tr><th>Bereiding</th><th>Verhouding op gewicht</th><th>Signaal van de juiste consistentie</th><th>H</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bereiding A</td><td class="mk-ratio">deel a : deel b&nbsp; 1&#8202;:&#8202;1</td><td>Het signaal van de juiste consistentie</td><td class="mk-num">11</td></tr>
+          <tr><td>Bereiding B</td><td class="mk-ratio">a : b : c : d&nbsp; 2&#8202;:&#8202;1&#8202;:&#8202;1&#8202;:&#8202;2</td><td>Het signaal van de juiste consistentie</td><td class="mk-num">13</td></tr>
+          <tr><td>Bereiding C</td><td class="mk-ratio">a : b : c&nbsp; 2&#8202;:&#8202;4&#8202;:&#8202;1</td><td>Het signaal van de juiste consistentie</td><td class="mk-num">13</td></tr>
+          <tr><td>Bereiding D</td><td class="mk-ratio">a : b&nbsp; 1&#8202;:&#8202;2 &agrave; 1&#8202;:&#8202;3</td><td>Het signaal van de juiste consistentie</td><td class="mk-num">13</td></tr>
+          <tr><td>Bereiding E</td><td class="mk-ratio">a : b&nbsp; 5&#8202;:&#8202;3</td><td>Het signaal van de juiste consistentie</td><td class="mk-num">13</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4 ─ Foutentabel -->
+  <section>
+    <div class="mk-sectionhead"><h3>Foutentabel</h3><span class="mk-rule"></span><span class="mk-caption">Signaal, diagnose, herstel</span></div>
+    <div class="mk-fault">
+      <div class="mk-fault__h">Wat je waarneemt</div>
+      <div class="mk-fault__h">De knop die faalt</div>
+      <div class="mk-fault__h">Herstel</div>
+
+      <div class="mk-fault__c mk-fault__c--sym">Het waarneembare symptoom</div>
+      <div class="mk-fault__c">De knop die verkeerd staat</div>
+      <div class="mk-fault__c mk-fault__c--fix">De herstelprocedure, in volgorde</div>
+
+      <div class="mk-fault__c mk-fault__c--sym">Tweede symptoom</div>
+      <div class="mk-fault__c">De knop die verkeerd staat</div>
+      <div class="mk-fault__c mk-fault__c--fix">De herstelprocedure, in volgorde</div>
+
+      <div class="mk-fault__c mk-fault__c--sym">Derde symptoom</div>
+      <div class="mk-fault__c">De knop die verkeerd staat</div>
+      <div class="mk-fault__c mk-fault__c--fix">De herstelprocedure, in volgorde</div>
+
+      <div class="mk-fault__c mk-fault__c--sym">Vierde symptoom</div>
+      <div class="mk-fault__c">De knop die verkeerd staat</div>
+      <div class="mk-fault__c mk-fault__c--fix">Geen herstel mogelijk</div>
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 860, &quot;height&quot;: 1520}}"></script>
+</body>
+</html>
