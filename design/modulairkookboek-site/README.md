@@ -33,22 +33,29 @@ npx wrangler pages deploy site --project-name=modulairkookboek
 `www.modulairkookboek.nl` toevoegen. Cloudflare zet de DNS-records er zelf bij. `_redirects` stuurt
 www door naar het kale domein.
 
-## Betaling
+## Bestellen
 
-De bestelknop staat op `href="#"` met `data-checkout`. Vervang die door je betaallink:
+Het boek wordt uitgegeven via Brave New Books: print-on-demand, gratis publiceren, ISBN voor
+€ 12,75 eenmalig, distributie naar bol.com en de boekhandel.
 
-- **Mollie** — iDEAL is in Nederland veruit de belangrijkste betaalmethode, en Mollie doet dat het
-  netst. Maak een payment link en plak hem erin.
-- **Stripe** — makkelijker als je ook buiten Nederland wilt verkopen. Payment Links doen iDEAL ook.
+De bestelknop staat op `href="#"` met `data-checkout`. Vervang die door de link naar **je eigen
+Brave New Books-boekhandel**, niet naar bol.com. Die eigen winkel krijg je gratis bij publicatie en
+levert per verkocht boek een hogere marge op dan de retailkanalen. Bol.com laat je aan staan voor de
+vindbaarheid, maar je stuurt er niemand actief heen.
 
-Beide leveren een gehoste betaalpagina, dus je hebt geen server nodig.
+Omdat Brave New Books de bestelling, betaling en verzending afhandelt, hoef je zelf geen webshop te
+draaien: geen betaalintegratie, geen btw-administratie op verkopen, en geen herroepingsrechtvinkje.
+Dat scheelt de hele juridische laag die bij een eigen checkout wél nodig was.
 
-**Let op bij het afrekenen.** Zet een verplicht vinkje waarin de koper (a) instemt met directe
-levering en (b) verklaart afstand te doen van zijn herroepingsrecht. Zonder dat vinkje houdt hij
-veertien dagen bedenktijd, ook nadat hij het boek heeft gedownload. Dat is de enige echte valkuil
-bij het verkopen van een digitaal product.
+## De kleurenval bij print-on-demand
 
-Btw op e-boeken is in Nederland 9 %.
+Brave New Books rekent kleurendruk **per pagina waarop kleur staat**. Het binnenwerk in
+`design/modulaire-kookboek/` gebruikt sanguine door het hele boek heen; dat is gratis in een pdf,
+maar maakt bij print van elke pagina een kleurenpagina. Bij vijfhonderd-plus pagina's is dat
+onbetaalbaar.
+
+Voor de drukversie hoort sanguine er dus uit, en draagt gewicht plus kapitaaltjes hetzelfde
+onderscheid. Alleen de Signaalatlas blijft in kleur: twaalf beelden op een handvol pagina's.
 
 ## Wat er nog ingevuld moet
 
