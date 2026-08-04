@@ -170,10 +170,10 @@
     <div class="buy">
       <div class="buy__price">
         <span class="buy__amount">&euro; 00,00</span>
-        <span class="buy__meta">paperback &middot; inclusief btw</span>
+        <span class="buy__meta">hardcover &middot; 177 &times; 254 mm &middot; inclusief btw</span>
       </div>
       <ul class="buy__list">
-        <li>Gedrukt boek, 20 hoofdstukken</li>
+        <li>Hardcover in kleur, 20 hoofdstukken</li>
         <li>46 uitknipbare modulekaarten achterin</li>
         <li>Signaalatlas met 12 ijkbeelden in kleur</li>
         <li>Materiaalkaart, kruidenkaart en glossarium</li>
@@ -182,7 +182,7 @@
            Die winkel geeft een hogere marge dan bol.com; stuur bezoekers daarheen. -->
       <a class="btn btn--lg" href="#" data-checkout>Bestellen bij de uitgever</a>
       <p class="buy__fine">Het boek wordt op bestelling gedrukt en binnen enkele werkdagen
-        verstuurd. Ook verkrijgbaar via bol.com en de boekhandel, op ISBN [nummer].</p>
+        verstuurd. Ook verkrijgbaar via bol.com en de boekhandel, op ISBN 9789465542461.</p>
     </div>
     </div>
   </div>
@@ -208,8 +208,8 @@
         geen voedingsadvies.</dd>
 
       <dt>In welke vorm krijg ik het?</dt>
-      <dd>Als gedrukt boek, paperback. De modulekaarten zitten achterin op uitknipbaar papier, zodat
-        ze naast het fornuis kunnen liggen in plaats van in de kast.</dd>
+      <dd>Als hardcover in kleur, 177 bij 254 millimeter. De modulekaarten zitten achterin op
+        uitknipbaar papier, zodat ze naast het fornuis kunnen liggen in plaats van in de kast.</dd>
     </dl>
   </div>
 </section>
@@ -262,6 +262,33 @@
   }
   rng.addEventListener('input', toon);
   toon();
+})();
+</script>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   INVULLEN — dit is het enige dat je hoeft aan te passen.
+
+   WINKEL : de link naar je eigen Brave New Books-boekhandel.
+            Te vinden in je BNB-account onder "Author webshop".
+            Niet je bol.com-pagina: die eigen winkel levert meer op.
+   PRIJS  : de verkoopprijs die je in BNB hebt ingesteld.
+   ══════════════════════════════════════════════════════════════════ */
+const WINKEL = '';
+const PRIJS  = '';
+
+(function () {
+  var knop = document.querySelector('[data-checkout]');
+  if (knop && WINKEL) {
+    knop.href = WINKEL;
+    knop.rel = 'noopener';
+  } else if (knop) {
+    knop.setAttribute('aria-disabled', 'true');
+    knop.classList.add('btn--wacht');
+    knop.textContent = 'Binnenkort te bestellen';
+  }
+  var prijs = document.querySelector('.buy__amount');
+  if (prijs && PRIJS) prijs.textContent = PRIJS;
 })();
 </script>
 

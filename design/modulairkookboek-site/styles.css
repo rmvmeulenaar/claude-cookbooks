@@ -180,3 +180,6 @@ input[type=range]::-moz-range-thumb{ width:16px; height:16px; border-radius:50%;
 .foot a{ color:rgba(251,250,248,.6); text-decoration:none; }
 .foot a:hover{ color:var(--paper); }
 .foot__legal{ margin:18px 0 0; font-size:12px; color:rgba(251,250,248,.42); }
+
+/* Bestelknop zolang de winkellink nog niet is ingevuld */
+.btn--wacht{ background:var(--ink-faint); cursor:not-allowed; pointer-events:none; }
