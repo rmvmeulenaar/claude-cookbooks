@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het Modulaire Kookboek — koken als systeem</title>
+<meta name="description" content="Geen receptenbundel maar een systeem: modules, knoppen, setpoints en signalen. Leer koken zonder recept, en leer zien wanneer je pan iets anders doet dan je dacht.">
+<meta property="og:title" content="Het Modulaire Kookboek">
+<meta property="og:description" content="Koken als systeem. Modules, knoppen, setpoints en signalen.">
+<meta property="og:image" content="/img/a3.jpg">
+<meta property="og:type" content="book">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- ══ Hero: de knop zelf ══════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero__grid" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <div class="hero__text">
+      <p class="kicker">Koken als systeem</p>
+      <h1>Het <em>Modulaire</em> Kookboek</h1>
+      <p class="hero__sub">Een recept vertelt je wat je moet doen. Het vertelt je niet welke knop
+        verkeerd stond toen het misging. Dit boek geeft je de knoppen.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#bestellen">Bestellen</a>
+        <a class="btn btn--ghost" href="#atlas">Kijk eerst rond</a>
+      </div>
+    </div>
+
+    <!-- De demo: één stuk vlees, één pan, vier standen -->
+    <figure class="dial">
+      <div class="dial__frame">
+        <img id="dialImg" src="/img/a1.jpg" width="880" height="880"
+             alt="Een karbonade in een stalen pan, nat oppervlak met waterdruppels in de pan">
+      </div>
+
+      <div class="dial__control">
+        <label class="dial__label" for="dialRange">Draai aan de knop</label>
+        <input id="dialRange" type="range" min="0" max="3" value="0" step="1"
+               aria-describedby="dialCaption">
+        <ol class="dial__ticks" aria-hidden="true">
+          <li>nat</li><li>droog</li><li>bruin</li><li>verbrand</li>
+        </ol>
+      </div>
+
+      <figcaption id="dialCaption" class="dial__caption" role="status">
+        <b>Nat.</b> Zolang dit water verdampt, komt de pan niet boven de water-grens en bruint er niets.
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<!-- ══ De belofte ══════════════════════════════════════════════ -->
+<section class="band band--paper">
+  <div class="wrap narrow">
+    <p class="eyebrow">Waarom recepten je in de steek laten</p>
+    <h2>Je hebt geen duizend recepten nodig. Je hebt twintig bewerkingen nodig, en het vermogen om te zien wat ze doen.</h2>
+    <p class="lead">Wie bruinen beheerst, bruint vlees, ui, champignons en tofu. De techniek verandert
+      niet, alleen het ingrediënt. Dat is een module: een zelfstandige bewerking met knoppen waaraan
+      je draait, een setpoint waarop je hem instelt, een signaal waaraan je ziet dat het goed gaat,
+      en een vaste procedure voor als dat niet zo is.</p>
+    <p class="lead">Een receptenboek geeft je uitkomsten. Dit boek geeft je de instellingen eronder.</p>
+
+    <ul class="specs">
+      <li><b>20</b><span>hoofdstukken</span></li>
+      <li><b>46</b><span>modulekaarten</span></li>
+      <li><b>78</b><span>werktabellen</span></li>
+      <li><b>12</b><span>ijkbeelden</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ De modulekaart ══════════════════════════════════════════ -->
+<section class="band band--sunken">
+  <div class="wrap">
+    <div class="split">
+      <div class="split__text">
+        <p class="eyebrow">Wat je in handen krijgt</p>
+        <h2>Zesenveertig kaarten die je uitknipt en naast het fornuis legt</h2>
+        <p class="lead">Elke module past op één kaart, in hetzelfde vaste formaat. Wat hij doet, waar
+          je aan draait, waaraan je ziet dat het klopt, wat er misgaat en hoe je dat repareert. Geen
+          bladeren, geen zoeken: de kaart die je nodig hebt ligt open naast de pan.</p>
+      </div>
+
+      <article class="card">
+        <header class="card__h"><h3>Bruinen</h3><span class="cap">Hoofdstuk 4</span></header>
+        <div class="f"><div class="f__l">Functie</div><div class="f__b">Bouwt kleur en smaak aan een
+          <b>droog</b> oppervlak. Kookt niets gaar: dit is een korst- en fondmodule.</div></div>
+        <div class="f"><div class="f__l">Knoppen</div><div class="f__b">
+          <dl class="knob">
+            <dt>Droogte</dt><dd>De lading gaat <i>droog</i> de pan in.</dd>
+            <dt>Pantoestand</dt><dd>Een druppel water die als <i>bolletje danst</i>.</dd>
+            <dt>Rust</dt><dd>Niet keren <i>tot het stuk vanzelf loslaat</i>.</dd>
+          </dl></div></div>
+        <div class="f"><div class="f__l">Signaal</div><div class="f__b">
+          <div class="sig"><span>HOOR</span><p>Droog, agressief sissen. Slap sputteren is te nat.</p></div>
+          <div class="sig"><span>ZIE</span><p>Een bruine rand rond het hele stuk.</p></div>
+          <div class="sig"><span>VOEL</span><p>Het stuk laat vanzelf los van de bodem.</p></div>
+        </div></div>
+        <div class="f"><div class="f__l">Faalmodus</div><div class="f__b"><b>De pan gaat stoven.</b>
+          Lading halveren, vuur omhoog, wachten tot het sissen weer droog klinkt.</div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ De Signaalatlas ═════════════════════════════════════════ -->
+<section class="band band--ink" id="atlas">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--gold">De Signaalatlas</p>
+    <h2 class="on-ink">Twaalf ijkbeelden om je eigen pan naast te leggen</h2>
+    <p class="lead on-ink">Dit zijn geen sfeerfoto's. Het zijn vastgelegde toestanden. Kijk niet of
+      jouw vlees er precies zo uitziet, dat doet het nooit, maar of de toestand overeenkomt: de
+      glans, de bel, de korst, de vezel. Wijkt de jouwe af, dan zegt het beeld je welke kant hij op
+      afwijkt.</p>
+
+    <div class="series">
+      <p class="series__h">Serie B — Pruttelstanden</p>
+      <div class="pair">
+        <figure><img src="/img/b1.jpg" width="880" height="880" loading="lazy" alt="Stoofpot die hard kookt, kolkend oppervlak met grote bellen">
+          <figcaption><b>Te heftig.</b> Een kolkend oppervlak perst het vlees droog en slijmerig tegelijk.</figcaption></figure>
+        <figure><img src="/img/b2.jpg" width="880" height="880" loading="lazy" alt="Dezelfde stoofpot, oppervlak vrijwel stil met één belletje">
+          <figcaption><b>Correct.</b> Af en toe één bel. Hoog genoeg voor de omzetting, laag genoeg om het vocht te houden.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="series">
+      <p class="series__h">Serie D — Collageenstadia</p>
+      <div class="trio">
+        <figure><img src="/img/d1.jpg" width="880" height="880" loading="lazy" alt="Stoofvlees als één geheel blok met een vork erin">
+          <figcaption><b>Taai.</b> Nog niet omgezet. Dit is ongeduld, geen mislukking.</figcaption></figure>
+        <figure><img src="/img/d2.jpg" width="880" height="880" loading="lazy" alt="Stoofvlees waarvan de eerste vezels langs de rand loslaten">
+          <figcaption><b>Omslagpunt.</b> De eerste vezels laten los. De pot is er nog niet.</figcaption></figure>
+        <figure><img src="/img/d3.jpg" width="880" height="880" loading="lazy" alt="Stoofvlees dat volledig uiteenvalt in vezelbundels rond de vork">
+          <figcaption><b>Gereed.</b> De vork draait een kwartslag zonder weerstand.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Auteur ══════════════════════════════════════════════════ -->
+<section class="band band--paper">
+  <div class="wrap narrow">
+    <p class="eyebrow">Over de auteur</p>
+    <h2>Rogier Meulenaar is cosmetisch arts</h2>
+    <p class="lead">In zijn vak bestaat werken op gevoel niet. Je doseert binnen een band, je leest
+      het weefsel, en bij elke complicatie ligt de herstelprocedure vooraf vast. Elke ingreep moet
+      volgende week opnieuw kunnen, precies zo.</p>
+    <p class="lead">Wie zo is opgeleid, wordt ongelukkig van recepten. Een recept geeft je een
+      uitkomst zonder de instellingen die eronder liggen, en als het misgaat weet je niet welke knop
+      verkeerd stond. Toen hij die manier van denken meenam naar zijn eigen keuken, bleek er geen
+      kookboek te bestaan dat zo geschreven was. Dit is dat boek.</p>
+  </div>
+</section>
+
+<!-- ══ Bestellen ═══════════════════════════════════════════════ -->
+<section class="band band--sunken" id="bestellen">
+  <div class="wrap narrow">
+    <p class="eyebrow">Bestellen</p>
+    <h2>Het Modulaire Kookboek</h2>
+
+    <div class="buy">
+      <div class="buy__price">
+        <span class="buy__amount">&euro; 00,00</span>
+        <span class="buy__meta">inclusief btw &middot; direct te downloaden</span>
+      </div>
+      <ul class="buy__list">
+        <li>Volledig boek, 20 hoofdstukken</li>
+        <li>46 uitknipbare modulekaarten</li>
+        <li>Signaalatlas met 12 ijkbeelden</li>
+        <li>Materiaalkaart, kruidenkaart en glossarium</li>
+      </ul>
+      <!-- Vervang href door je betaallink (Mollie of Stripe). Zie README. -->
+      <a class="btn btn--lg" href="#" data-checkout>Naar de betaling</a>
+      <p class="buy__fine">Betalen met iDEAL of creditcard. Je ontvangt de download direct na
+        betaling per e-mail.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Vragen ══════════════════════════════════════════════════ -->
+<section class="band band--paper">
+  <div class="wrap narrow">
+    <p class="eyebrow">Vragen</p>
+    <dl class="faq">
+      <dt>Moet ik al goed kunnen koken?</dt>
+      <dd>Nee, maar je moet wel willen kijken. Het boek leert je waarnemen in plaats van afvinken.
+        Wie nooit kookt heeft er weinig aan; wie al jaren kookt en niet weet waaróm iets werkt, het meest.</dd>
+
+      <dt>Staan er recepten in?</dt>
+      <dd>Oefenrecepten, en die zijn klein met opzet: je traint één knop of één signaal per keer.
+        Daarnaast twintig uitgewerkte assemblages en negen casussen. Maar het boek is geen bundel om
+        uit te koken, het is een systeem om mee te denken.</dd>
+
+      <dt>Waarom een kookboek van een arts?</dt>
+      <dd>Omdat de manier van denken dezelfde is: dosering binnen een band, aflezen aan het materiaal,
+        en per complicatie een vaste herstelprocedure. Het boek doet geen medische uitspraken en geeft
+        geen voedingsadvies.</dd>
+
+      <dt>In welke vorm krijg ik het?</dt>
+      <dd>Als pdf, direct na betaling. De modulekaarten staan ook als los bestand zodat je ze kunt
+        uitprinten en uitknippen.</dd>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__row">
+      <span>Het Modulaire Kookboek</span>
+      <nav>
+        <a href="/voorwaarden.html">Algemene voorwaarden</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="mailto:info@example.nl">Contact</a>
+      </nav>
+    </div>
+    <p class="foot__legal">Bedrijfsnaam &middot; KvK 00000000 &middot; btw NL000000000B00</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var beelden = [
+    ['a1', 'Nat.', 'Zolang dit water verdampt, komt de pan niet boven de water-grens en bruint er niets.',
+      'Een karbonade in een stalen pan, nat oppervlak met waterdruppels in de pan'],
+    ['a2', 'Droog.', 'Een mat, glansloos oppervlak. Pas nu kan het sissen droog en agressief worden.',
+      'Dezelfde karbonade, droog gedept, mat oppervlak en een droge pan'],
+    ['a3', 'Bruin.', 'De goudbruine rand rond het hele stuk. Het vlees laat nu vanzelf los van de bodem.',
+      'Dezelfde karbonade met een goudbruine korst'],
+    ['a4', 'Verbrand.', 'Het kantelpunt is gepasseerd. Wie hier op zijn ogen wachtte, was te laat.',
+      'Dezelfde karbonade, zwartgeblakerd, met donker residu in de pan']
+  ];
+
+  var img = document.getElementById('dialImg');
+  var rng = document.getElementById('dialRange');
+  var cap = document.getElementById('dialCaption');
+  if (!img || !rng || !cap) return;
+
+  // Alle standen vooraf laden, anders flikkert de knop bij het slepen.
+  beelden.forEach(function (b) { new Image().src = '/img/' + b[0] + '.jpg'; });
+
+  function toon() {
+    var b = beelden[+rng.value];
+    img.src = '/img/' + b[0] + '.jpg';
+    img.alt = b[3];
+    cap.innerHTML = '<b>' + b[1] + '</b> ' + b[2];
+    document.querySelectorAll('.dial__ticks li').forEach(function (li, i) {
+      li.classList.toggle('is-on', i === +rng.value);
+    });
+  }
+  rng.addEventListener('input', toon);
+  toon();
+})();
+</script>
+
+</body>
+</html>
